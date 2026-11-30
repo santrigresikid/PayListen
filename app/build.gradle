@@ -8,11 +8,11 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.paylisten.app"
+        applicationId "id.santrigresik.paylisten"
         minSdk 26
         targetSdk 35
-        versionCode 16
-        versionName "2.0.0"
+        versionCode 170
+        versionName "2.0.0-sg"
     }
 
     // Rilis ditandatangani dengan keystore milik sendiri (secret CI), supaya
