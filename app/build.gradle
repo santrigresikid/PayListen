@@ -15,10 +15,21 @@ android {
         versionName "2.0.0"
     }
 
-    // Repo publik: tanpa signing release — cukup build DEBUG
+    // Rilis ditandatangani dengan keystore milik sendiri (secret CI), supaya
+    // APK tidak lagi berupa build debug dan bisa dipasang sebagai aplikasi biasa.
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('SME_KEYSTORE') ?: 'keystore.jks')
+            storePassword System.getenv('SME_STORE_PASS')
+            keyAlias System.getenv('SME_KEY_ALIAS')
+            keyPassword System.getenv('SME_KEY_PASS')
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
         }
     }
 
